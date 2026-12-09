@@ -20,6 +20,7 @@ layout: default
   <a href="#about">about</a>
   <a href="#news">news</a>
   <a href="#publications">publications</a>
+  <a href="#conferences">conferences</a>
   <a href="#projects">ongoing projects</a>
   <a href="#experience">experience</a>
   <a href="#education">education</a>
@@ -66,6 +67,18 @@ layout: default
   <p class="meta" style="margin-top:0">{{ p.authors }}</p>
   <p>{{ p.description }}</p>
   {% include links.html links=p.links %}
+</div>
+{% endfor %}
+
+<h2 id="conferences">Conference presentations</h2>
+{% for c in site.data.conferences %}
+<div class="row reveal">
+  <div>
+    <h3>{{ c.event }}</h3>
+    <div class="sub sans">{{ c.where }} · {{ c.status }}</div>
+    <p>“{{ c.title }}.” {{ c.authors }}</p>
+  </div>
+  <div class="term">{{ c.term }}</div>
 </div>
 {% endfor %}
 
