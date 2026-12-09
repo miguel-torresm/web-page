@@ -12,7 +12,7 @@ research:
       - { label: "Workshop slides", href: "/articles/workshop_causal_inference.pdf" }
 teaching:
   - { title: "Introduction to Business Analytics", term: "2025" }
-  - { title: "Microeconomic Theory III", term: "2026 – present" }
-  - { title: "International Economics", term: "2026 – present" }
-  - { title: "Macroeconomic Theory I", term: "2026 – present" }
+  - { title: "Microeconomic Theory III", term: "2026" }
+  - { title: "International Economics", term: "2026" }
+  - { title: "Macroeconomic Theory I", term: "2026" }
   - { title: "Big Data and Machine Learning", term: "2026", sub: "Graduate elective, M.A. in Economics" }
