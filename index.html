@@ -74,7 +74,8 @@ layout: default
 {% for c in site.data.conferences %}
 <div class="row reveal">
   <div>
-    <h3>{{ c.event }}</h3>
+    <h3>{% if c.url %}<a href="{{ c.url }}">{{ c.event }}</a>{% else %}{{ c.event }}{% endif %}</h3>
+    <div class="sub sans">{{ c.session }}</div>
     <div class="sub sans">{{ c.where }} · {{ c.status }}</div>
     <p>“{{ c.title }}.” {{ c.authors }}</p>
   </div>
