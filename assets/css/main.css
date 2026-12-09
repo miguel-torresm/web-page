@@ -67,7 +67,8 @@ h1 {
   -webkit-background-clip: text; background-clip: text; color: transparent;
   width: fit-content;
 }
-.typed-line { margin: 0 0 .9rem; font-size: 1.05rem; }
+.typed-line { display: none; margin: 0 0 .9rem; font-size: 1.05rem; min-height: 1.6em; }
+.js .typed-line { display: block; }
 .typed-line .t { color: var(--c1); font-weight: bold; }
 .typed-line .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--c3); margin-left: 2px; vertical-align: -.15em; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }

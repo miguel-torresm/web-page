@@ -1,20 +1,31 @@
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Rotating research interests in the hero line.
+  // Hero line: each visit starts on the next research interest, typed out
+  // letter by letter, then keeps cycling through the others.
   var el = document.getElementById("typed");
-  if (el && !reduce) {
+  if (el) {
     var words = ["crime economics", "education economics", "applied econometrics", "causal inference"];
-    var w = 0, i = words[0].length, deleting = false;
-    (function tick() {
-      var word = words[w];
-      i += deleting ? -1 : 1;
-      el.textContent = word.slice(0, i);
-      var delay = deleting ? 35 : 70;
-      if (!deleting && i === word.length) { deleting = true; delay = 1600; }
-      else if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; delay = 300; }
-      setTimeout(tick, delay);
-    })();
+    var w = Math.floor(Math.random() * words.length);
+    try {
+      var last = parseInt(localStorage.getItem("interest"), 10);
+      if (!isNaN(last)) w = (last + 1) % words.length;
+      localStorage.setItem("interest", String(w));
+    } catch (e) {}
+    if (reduce) {
+      el.textContent = words[w];
+    } else {
+      var i = 0, deleting = false;
+      (function tick() {
+        var word = words[w];
+        i += deleting ? -1 : 1;
+        el.textContent = word.slice(0, i);
+        var delay = deleting ? 35 : 80;
+        if (!deleting && i === word.length) { deleting = true; delay = 1800; }
+        else if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; delay = 350; }
+        setTimeout(tick, delay);
+      })();
+    }
   }
 
   // Fade items in as they scroll into view.
